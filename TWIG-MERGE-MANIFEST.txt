@@ -1,0 +1,31 @@
+Twig 1.19.0 — Complete merged source bundle
+
+Base snapshot:
+- Twig-1.19.0-latest-source.zip
+- SHA256: d09289331ad238d207260f34e763f91036dd28aa06196c3d5bb922b476d128db
+- This snapshot already contains the previously merged UI/navigation, grid, SMB, and source fixes listed below.
+
+Additional update merged into this complete source:
+- Fixed external video-player MIME dispatch while retaining explicit selected component.
+- The launch intent now carries the current video's actual MIME type (not */*), preserving StreamProvider content URI and original filename metadata.
+- Added a regression test for MIME type and original filename metadata.
+- Source files:
+  app/src/main/kotlin/com/twig/app/ui/DefaultApps.kt
+  app/src/test/kotlin/com/twig/app/OpenFilesEditTest.kt
+- Both files were hash-checked against the update package manifest before replacement.
+
+Previously merged changes present in this source snapshot:
+- Four fixed navigation entries and single-tree/single-pane layout; right-side pane/sidebar hidden.
+- Single-directory grid and horizontal resource-grid behavior.
+- Action strip width 78dp and enlarged strip controls.
+- Separate parent-directory action (as_up) and previous-operation navigation action (as_back), both wired in MainActivity/PaneFragment.
+- SMB JNI directory listing uses one smb2_opendir + one smb2_readdir iteration loop per native list call.
+- Global external video-player selection UI/configuration, including reset to system automatic selection.
+- SMB empty-list follow-up retry wrapper (250ms) and SmbRequest unit tests.
+- SMB native C++ build configuration and PaneViewModel root-item reference fixes present in the snapshot.
+
+Important validation limits:
+- ZIP integrity and source-entry checks are performed for this bundle.
+- Gradle/JUnit tests were not run in this environment because Gradle 8.7 could not be downloaded (network/DNS unavailable).
+- No fresh full Android build, APK signing, device installation, or runtime verification is claimed.
+- The external-player MIME dispatch fix is source-merged; actual playback on the user's device remains unverified.
